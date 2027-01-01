@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="preview/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="preview/icon-180.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?version=3">
 </head>
 <body>
   <div class="ambient" aria-hidden="true">
@@ -45,7 +45,6 @@
       <span class="chip"><span data-en="Score">Очки</span> <b id="score">0</b></span>
       <span class="chip"><span data-en="Streak">Серия</span> <b id="streak">0</b></span>
     </div>
-    <button id="language" class="language" type="button" lang="en" data-en="Русский" aria-label="Switch to English" data-en-label="Переключить на русский">English</button>
   </header>
 
   <main>
@@ -58,6 +57,13 @@
         <h1 data-en="Can you name a song in half a second?">Узнаешь песню за&nbsp;полсекунды?</h1>
         <p id="difficulty-description" class="lead" role="status"></p>
         <p id="home-message" class="lead" role="status"></p>
+      </div>
+      <div class="language-row">
+        <span id="language-caption" class="language-caption" data-en="Interface language">Язык интерфейса</span>
+        <fieldset id="language-picker" class="option-picker" aria-labelledby="language-caption">
+          <label lang="ru"><input type="radio" name="language" value="ru" autocomplete="off"><span>Русский</span></label>
+          <label lang="en"><input type="radio" name="language" value="en" autocomplete="off"><span>English</span></label>
+        </fieldset>
       </div>
       <fieldset id="region-picker" class="option-picker">
         <legend data-en="Which music">Какая музыка</legend>
@@ -190,49 +196,49 @@
     </section>
   </main>
 
-  <script src="js/englishTexts.js"></script>
-  <script src="js/Language.js"></script>
-  <script src="js/genres.js"></script>
-  <script src="js/SongChunkLoader.js"></script>
-  <script src="js/AppleMusicClient.js"></script>
-  <script src="js/UpdatedSongStorage.js"></script>
-  <script src="js/SongUpdater.js"></script>
-  <script src="js/BreakPanel.js"></script>
-  <script src="js/SeasonCalendar.js"></script>
-  <script src="js/PlayedSongStorage.js"></script>
-  <script src="js/ArtistSongbook.js"></script>
-  <script src="js/RegionFilter.js"></script>
-  <script src="js/PopularityFilter.js"></script>
-  <script src="js/OptionPicker.js"></script>
-  <script src="js/HomeBackdrop.js"></script>
-  <script src="js/SongCatalog.js"></script>
-  <script src="js/RecordStorage.js"></script>
-  <script src="js/QuizGame.js"></script>
-  <script src="js/SnippetPlayer.js"></script>
-  <script src="js/TonePlayer.js"></script>
-  <script src="js/VolumeControl.js"></script>
-  <script src="js/PaletteReader.js"></script>
-  <script src="js/AmbientTheme.js"></script>
-  <script src="js/WaveVisualizer.js"></script>
-  <script src="js/DancingCats.js"></script>
-  <script src="js/Celebration.js"></script>
-  <script src="js/PointsMeter.js"></script>
-  <script src="js/SuggestionField.js"></script>
-  <script src="js/InterestingFactPicker.js"></script>
-  <script src="js/HintProvider.js"></script>
-  <script src="js/HintPanel.js"></script>
-  <script src="js/SceneCast.js"></script>
-  <script src="js/SceneActor.js"></script>
-  <script src="js/SceneActorPool.js"></script>
-  <script src="js/SceneParallax.js"></script>
-  <script src="js/HomeScreen.js"></script>
-  <script src="js/TempoPicker.js"></script>
-  <script src="js/KeyPicker.js"></script>
-  <script src="js/GameScreen.js"></script>
-  <script src="js/GenerationVerdict.js"></script>
-  <script src="js/FinalScreen.js"></script>
-  <script src="js/QuizApp.js"></script>
-  <script src="js/SoundtrackShuffler.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/englishTexts.js?version=3"></script>
+  <script src="js/Language.js?version=3"></script>
+  <script src="js/genres.js?version=3"></script>
+  <script src="js/SongChunkLoader.js?version=3"></script>
+  <script src="js/AppleMusicClient.js?version=3"></script>
+  <script src="js/UpdatedSongStorage.js?version=3"></script>
+  <script src="js/SongUpdater.js?version=3"></script>
+  <script src="js/BreakPanel.js?version=3"></script>
+  <script src="js/SeasonCalendar.js?version=3"></script>
+  <script src="js/PlayedSongStorage.js?version=3"></script>
+  <script src="js/ArtistSongbook.js?version=3"></script>
+  <script src="js/RegionFilter.js?version=3"></script>
+  <script src="js/PopularityFilter.js?version=3"></script>
+  <script src="js/OptionPicker.js?version=3"></script>
+  <script src="js/HomeBackdrop.js?version=3"></script>
+  <script src="js/SongCatalog.js?version=3"></script>
+  <script src="js/RecordStorage.js?version=3"></script>
+  <script src="js/QuizGame.js?version=3"></script>
+  <script src="js/SnippetPlayer.js?version=3"></script>
+  <script src="js/TonePlayer.js?version=3"></script>
+  <script src="js/VolumeControl.js?version=3"></script>
+  <script src="js/PaletteReader.js?version=3"></script>
+  <script src="js/AmbientTheme.js?version=3"></script>
+  <script src="js/WaveVisualizer.js?version=3"></script>
+  <script src="js/DancingCats.js?version=3"></script>
+  <script src="js/Celebration.js?version=3"></script>
+  <script src="js/PointsMeter.js?version=3"></script>
+  <script src="js/SuggestionField.js?version=3"></script>
+  <script src="js/InterestingFactPicker.js?version=3"></script>
+  <script src="js/HintProvider.js?version=3"></script>
+  <script src="js/HintPanel.js?version=3"></script>
+  <script src="js/SceneCast.js?version=3"></script>
+  <script src="js/SceneActor.js?version=3"></script>
+  <script src="js/SceneActorPool.js?version=3"></script>
+  <script src="js/SceneParallax.js?version=3"></script>
+  <script src="js/HomeScreen.js?version=3"></script>
+  <script src="js/TempoPicker.js?version=3"></script>
+  <script src="js/KeyPicker.js?version=3"></script>
+  <script src="js/GameScreen.js?version=3"></script>
+  <script src="js/GenerationVerdict.js?version=3"></script>
+  <script src="js/FinalScreen.js?version=3"></script>
+  <script src="js/QuizApp.js?version=3"></script>
+  <script src="js/SoundtrackShuffler.js?version=3"></script>
+  <script src="js/main.js?version=3"></script>
 </body>
 </html>

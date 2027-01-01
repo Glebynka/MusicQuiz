@@ -9,11 +9,12 @@ class Language {
   static #ENGLISH_SOURCE_NAME = /\(([^()\u0400-\u04ff]+)\)$/u;
 
   #code = this.#readAddress() ?? this.#readStorage() ?? this.#detect();
-  #switchButton = document.getElementById("language");
+  #picker = document.getElementById("language-picker");
 
   constructor() {
     document.documentElement.lang = this.#code;
-    this.#switchButton.addEventListener("click", this);
+    this.#picker.querySelector(`[value="${this.#code}"]`).checked = true;
+    this.#picker.addEventListener("change", this);
     if (this.isEnglish) {
       this.#translatePage();
     }
@@ -51,9 +52,8 @@ class Language {
     return this.isEnglish ? ENGLISH_MEME_FACTS[song.gif] : song.fact;
   }
 
-  handleEvent() {
-    const nextCode = this.pick(Language.#ENGLISH, Language.#RUSSIAN);
-    localStorage.setItem(Language.#STORAGE_KEY, nextCode);
+  handleEvent(event) {
+    localStorage.setItem(Language.#STORAGE_KEY, event.target.value);
     location.replace(location.pathname);
   }
 

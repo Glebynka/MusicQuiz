@@ -64,7 +64,7 @@ class HintPanel extends EventTarget {
     }
 
     if (fact === null) {
-      this.#addLine("Факт не нашёлся, очки не списаны");
+      this.#addLine(language.pick("Факт не нашёлся, очки не списаны", "No fact found, no points taken"));
       return;
     }
 

@@ -72,7 +72,7 @@ class QuizApp {
       await this.#game.start(genreId);
     } catch (error) {
       console.error(error);
-      this.#homeScreen.showMessage("Жанр не загрузился. Проверь интернет и попробуй ещё раз.");
+      this.#homeScreen.showMessage(language.pick("Жанр не загрузился. Проверь интернет и попробуй ещё раз.", "The genre did not load. Check your connection and try again."));
       this.#showHome();
       return;
     } finally {

@@ -2,10 +2,10 @@
 
 class BreakPanel {
   static #PHRASES = Object.freeze([
-    "Перерыв! Зачилься, попей чайку",
-    "Разомни плечи, песни уже едут",
-    "Глоток чая, и продолжим",
-    "Дай ушам отдохнуть"
+    language.pick("Перерыв! Зачилься, попей чайку", "Break time! Chill, have some tea"),
+    language.pick("Разомни плечи, песни уже едут", "Stretch your shoulders, songs are on the way"),
+    language.pick("Глоток чая, и продолжим", "One sip of tea and we go on"),
+    language.pick("Дай ушам отдохнуть", "Give your ears a rest")
   ]);
 
   #panel = document.getElementById("break-panel");
@@ -32,7 +32,7 @@ class BreakPanel {
     this.#phraseIndex = (this.#phraseIndex + 1) % BreakPanel.#PHRASES.length;
     this.#progress.max = totalCount;
     this.#progress.value = completedCount;
-    this.#details.textContent = `Обновляем песни: ${completedCount} из ${totalCount} артистов`;
+    this.#details.textContent = language.pick(`Обновляем песни: ${completedCount} из ${totalCount} артистов`, `Updating songs: ${completedCount} of ${totalCount} artists`);
   }
 
   async updateSongs(genres) {
@@ -51,10 +51,10 @@ class BreakPanel {
     this.#panel.classList.add("updating");
     try {
       const newSongCount = await this.#updater.updateGenres(outdatedGenres, this.#cancellation.signal);
-      this.#showResult("Чай допит, песни готовы", this.#describeResult(newSongCount));
+      this.#showResult(language.pick("Чай допит, песни готовы", "Tea is finished, songs are ready"), this.#describeResult(newSongCount));
     } catch (error) {
       console.warn("Песни не обновились", error);
-      this.#showResult("Обновить песни не вышло", "Играть можно дальше, попробуем после следующей партии");
+      this.#showResult(language.pick("Обновить песни не вышло", "Could not update the songs"), language.pick("Играть можно дальше, попробуем после следующей партии", "You can keep playing, we will try again after the next game"));
     } finally {
       this.#isUpdating = false;
       this.#panel.classList.remove("updating");
@@ -62,7 +62,7 @@ class BreakPanel {
   }
 
   #describeResult(newSongCount) {
-    return newSongCount > 0 ? `Новых песен: ${newSongCount}` : "Список уже был самым свежим";
+    return newSongCount > 0 ? language.pick(`Новых песен: ${newSongCount}`, `New songs: ${newSongCount}`) : language.pick("Список уже был самым свежим", "The list was already up to date");
   }
 
   #showResult(titleText, detailsText) {

@@ -105,7 +105,7 @@ class SongCatalog {
       mixCovers.push(genre.coverUrls[0]);
     }
 
-    const mixSummary = { id: SongCatalog.#MIX_ID, name: "Микс случайных жанров", coverUrls: mixCovers };
+    const mixSummary = { id: SongCatalog.#MIX_ID, name: language.pick("Микс случайных жанров", "Random genre mix"), coverUrls: mixCovers };
     const topGenres = [];
     const otherGenres = [];
     for (const genre of this.#genres) {
@@ -122,7 +122,7 @@ class SongCatalog {
     const names = [];
     const chunkLoads = [];
     for (const genre of genres) {
-      names.push(genre.name);
+      names.push(language.getGenreName(genre));
       chunkLoads.push(this.loadSongs(genre.id));
     }
 
@@ -155,7 +155,7 @@ class SongCatalog {
     for (const genre of this.#genres) {
       const isSuitable = this.#isArtistBased(genre) && this.#regionFilter.hasEnoughArtists(genre);
       if (isSuitable) {
-        artistGenres.push({ id: genre.id, name: genre.name });
+        artistGenres.push({ id: genre.id, name: language.getGenreName(genre) });
       }
     }
 
@@ -252,7 +252,7 @@ class SongCatalog {
     return {
       kind: GuessKind.SONG,
       title: song.title,
-      subtitle: song.source ?? song.artist,
+      subtitle: song.source === undefined ? song.artist : language.getSourceName(song.source),
       songId: song.id,
       artistId: song.artistId,
       source: song.source
@@ -270,7 +270,7 @@ class SongCatalog {
 
     const guesses = [];
     for (const [artistId, title] of names) {
-      guesses.push({ kind: GuessKind.ARTIST, title, subtitle: "Только артист", artistId });
+      guesses.push({ kind: GuessKind.ARTIST, title, subtitle: language.pick("Только артист", "Artist only"), artistId });
     }
 
     return guesses;
@@ -284,10 +284,10 @@ class SongCatalog {
       }
     }
 
-    const subtitle = this.#isSourceAnswer ? "Мем" : "Откуда эта музыка";
+    const subtitle = this.#isSourceAnswer ? language.pick("Мем", "Meme") : language.pick("Откуда эта музыка", "Where the music is from");
     const guesses = [];
     for (const source of sources) {
-      guesses.push({ kind: GuessKind.SOURCE, title: source, subtitle, source });
+      guesses.push({ kind: GuessKind.SOURCE, title: language.getSourceName(source), subtitle, source });
     }
 
     return guesses;

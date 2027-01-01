@@ -1,13 +1,16 @@
 "use strict";
 
 class HintProvider {
-  static #ENCYCLOPEDIA_URL = "https://ru.wikipedia.org/w/api.php";
+  static #ENCYCLOPEDIA_URL = `https://${language.locale}.wikipedia.org/w/api.php`;
   static #REQUEST_TIMEOUT = 6000;
   static #MINIMUM_MASKED_WORD_LENGTH = 3;
   static #MINIMUM_INFLECTED_WORD_LENGTH = 5;
   static #PAGE_LIMIT = 3;
-  static #WORK_PATTERN = /альбом|сингл|песня|композиция|фильм|список|дискография|(?<!\p{L})турн?е?(?!\p{L})/iu;
-  static #PERFORMER_PATTERN = /групп|пев(?:ец|иц)|музыкант|рэп|хип-хоп|исполнител|композитор|дуэт|диджей|продюсер|квартет|трио|гитарист|пианист|оркестр|коллектив|проект|актёр|актрис|бэнд/iu;
+  static #WORK_PATTERN = language.pick(/альбом|сингл|песня|композиция|фильм|список|дискография|(?<!\p{L})турн?е?(?!\p{L})/iu, /\b(?:albums?|singles?|songs?|compositions?|films?|list|discography|tours?|soundtrack)\b/iu);
+  static #PERFORMER_PATTERN = language.pick(/групп|пев(?:ец|иц)|музыкант|рэп|хип-хоп|исполнител|композитор|дуэт|диджей|продюсер|квартет|трио|гитарист|пианист|оркестр|коллектив|проект|актёр|актрис|бэнд/iu, /\b(?:bands?|groups?|singers?|musicians?|rappers?|hip[- ]hop|composers?|duo|djs?|producers?|quartet|trio|guitarists?|pianists?|orchestra|ensemble|project|actors?|actress|songwriters?|vocalists?)\b/iu);
+
+  static #DESCRIPTION_PATTERN = language.pick(/\s[—–]\s(.+?[^\s.]{3,})(?:\.(?=\s|$)|$)/su, /\s(?:is|are|was|were)\s(.+?[^\s.]{3,})(?:\.(?=\s|$)|$)/su);
+  static #COMMON_WORDS = new Set(["the", "and", "for", "you", "your", "with", "from", "this", "that", "are", "was", "not", "but", "his", "her", "all", "out", "one"]);
 
   #factPicker;
 
@@ -16,23 +19,24 @@ class HintProvider {
   }
 
   getYear(song) {
-    return `Год выхода: ${song.releaseYear}`;
+    return `${language.pick("Год выхода", "Release year")}: ${song.releaseYear}`;
   }
 
   getArtistLetters(song) {
     const maskedArtist = song.artist.replace(/(?<=[\p{L}\p{N}])[\p{L}\p{N}]/gu, "•");
-    return `Исполнитель: ${maskedArtist}`;
+    return `${language.pick("Исполнитель", "Artist")}: ${maskedArtist}`;
   }
 
   async findFact(song) {
-    if (song.fact !== undefined) {
-      return song.fact;
+    const knownFact = language.getFact(song);
+    if (knownFact !== undefined) {
+      return knownFact;
     }
 
     const title = this.#removeTitleNotes(song.title);
     const [songPages, artistPages] = await Promise.all([
-      this.#findPages(`${title} ${song.artist} песня`),
-      this.#findPages(`${song.artist} музыка`)
+      this.#findPages(`${title} ${song.artist} ${language.pick("песня", "song")}`),
+      this.#findPages(`${song.artist} ${language.pick("музыка", "music")}`)
     ]);
     const songPage = this.#selectSongPage(songPages, title, song.artist);
     const artistPage = this.#selectArtistPage(artistPages, song.artist);
@@ -44,13 +48,13 @@ class HintProvider {
     const songFact = await this.#findInterestingFact(songPage);
     if (songFact !== null) {
       const maskedFact = this.#maskNames(songFact, hiddenNames);
-      return `О песне: ${maskedFact}`;
+      return `${language.pick("О песне", "About the song")}: ${maskedFact}`;
     }
 
     const artistFact = await this.#findInterestingFact(artistPage);
     if (artistFact !== null) {
       const maskedFact = this.#maskNames(artistFact, hiddenNames);
-      return `Об артисте: ${maskedFact}`;
+      return `${language.pick("Об артисте", "About the artist")}: ${maskedFact}`;
     }
 
     if (artistPage === null) {
@@ -59,7 +63,7 @@ class HintProvider {
 
     const description = this.#extractDescription(artistPage.extract);
     const maskedDescription = this.#maskNames(description, hiddenNames);
-    return `Кто это: ${maskedDescription}`;
+    return `${language.pick("Кто это", "Who it is")}: ${maskedDescription}`;
   }
 
   async #findInterestingFact(page) {
@@ -151,7 +155,7 @@ class HintProvider {
   #extractDescription(extract) {
     const textWithoutInnerNotes = extract.replace(/\([^()]*\)/gu, "");
     const plainText = textWithoutInnerNotes.replace(/\([^()]*\)/gu, "");
-    const match = plainText.match(/\s[—–]\s(.+?[^\s.]{3,})(?:\.(?=\s|$)|$)/su);
+    const match = plainText.match(HintProvider.#DESCRIPTION_PATTERN);
     if (match === null) {
       return null;
     }
@@ -173,13 +177,13 @@ class HintProvider {
   }
 
   #maskWord(text, word) {
-    if (word.length < HintProvider.#MINIMUM_MASKED_WORD_LENGTH) {
+    if (word.length < HintProvider.#MINIMUM_MASKED_WORD_LENGTH || HintProvider.#COMMON_WORDS.has(word.toLowerCase())) {
       return text;
     }
 
-    const isInflected = word.length >= HintProvider.#MINIMUM_INFLECTED_WORD_LENGTH;
+    const isInflected = !language.isEnglish && word.length >= HintProvider.#MINIMUM_INFLECTED_WORD_LENGTH;
     const stem = isInflected ? word.slice(0, -1) : word;
-    const wordPattern = new RegExp(`(?<![\\p{L}\\p{N}])${stem}[\\p{L}\\p{N}]*`, "giu");
+    const wordPattern = new RegExp(`(?<![\\p{L}\\p{N}])${stem}${language.pick("[\\p{L}\\p{N}]*", "(?![\\p{L}\\p{N}])")}`, "giu");
     return text.replace(wordPattern, "•••");
   }
 

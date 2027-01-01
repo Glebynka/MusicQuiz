@@ -101,8 +101,8 @@ class KeyPicker extends EventTarget {
   #renderSelection() {
     const genre = this.#getSelectedGenre();
     const isAvailable = genre !== undefined;
-    this.#name.textContent = isAvailable ? genre.name : "Мало песен";
-    this.#details.textContent = isAvailable ? `Песен: ${genre.songCount}` : "Выбери другую ноту или лад";
+    this.#name.textContent = isAvailable ? language.getGenreName(genre) : language.pick("Мало песен", "Too few songs");
+    this.#details.textContent = isAvailable ? `${language.pick("Песен", "Songs")}: ${genre.songCount}` : language.pick("Выбери другую ноту или лад", "Pick another note or mode");
     this.#startButton.disabled = !isAvailable;
     this.#majorButton.setAttribute("aria-pressed", String(!this.#isMinor));
     this.#minorButton.setAttribute("aria-pressed", String(this.#isMinor));

@@ -1,8 +1,8 @@
 "use strict";
 
 class SoundtrackShuffler {
-  static #IDLE_TEXT = "Перемешать саундтреки";
-  static #CANCEL_TEXT = "Отменить";
+  static #IDLE_TEXT = language.pick("Перемешать саундтреки", "Shuffle soundtracks");
+  static #CANCEL_TEXT = language.pick("Отменить", "Cancel");
 
   #button = document.getElementById("shuffle-soundtracks");
   #progress = document.getElementById("shuffle-progress");
@@ -36,7 +36,7 @@ class SoundtrackShuffler {
     }
 
     if (this.#updater.isUpdating) {
-      this.#status.textContent = "Песни уже обновляются после партии, попробуй через минуту";
+      this.#status.textContent = language.pick("Песни уже обновляются после партии, попробуй через минуту", "Songs are already updating after your game, try again in a minute");
       return;
     }
 
@@ -49,7 +49,7 @@ class SoundtrackShuffler {
     this.#showStart();
     try {
       await this.#updateAvailableGenres(cancellationSignal);
-      this.#status.textContent = `Готово. ${this.#describeNewSongs()}`;
+      this.#status.textContent = `${language.pick("Готово", "Done")}. ${this.#describeNewSongs()}`;
     } catch (error) {
       this.#showInterruption(error, cancellationSignal.aborted);
     } finally {
@@ -77,23 +77,23 @@ class SoundtrackShuffler {
     this.#newSongCount = 0;
     this.#progress.value = 0;
     this.#progress.hidden = false;
-    this.#status.textContent = "Начинаем…";
+    this.#status.textContent = language.pick("Начинаем…", "Starting…");
     this.#button.textContent = SoundtrackShuffler.#CANCEL_TEXT;
   }
 
   #showInterruption(error, isCancelled) {
-    const savedText = `Сохранено жанров: ${this.#completedGenreCount} из ${this.#totalGenreCount}. ${this.#describeNewSongs()}`;
+    const savedText = `${language.pick("Сохранено жанров", "Genres saved")}: ${this.#completedGenreCount}/${this.#totalGenreCount}. ${this.#describeNewSongs()}`;
     if (isCancelled) {
-      this.#status.textContent = `Отменено. ${savedText}`;
+      this.#status.textContent = `${language.pick("Отменено", "Cancelled")}. ${savedText}`;
       return;
     }
 
     console.warn("Саундтреки не перемешались", error);
-    this.#status.textContent = `Apple Music не отвечает, попробуй позже. ${savedText}`;
+    this.#status.textContent = `${language.pick("Apple Music не отвечает, попробуй позже", "Apple Music is not responding, try later")}. ${savedText}`;
   }
 
   #describeNewSongs() {
-    return `Новых песен: ${this.#newSongCount}`;
+    return `${language.pick("Новых песен", "New songs")}: ${this.#newSongCount}`;
   }
 
   #renderProgress({ completedCount, totalCount }) {
@@ -106,6 +106,6 @@ class SoundtrackShuffler {
     const percent = Math.floor(totalShare * 100);
     const genreNumber = this.#completedGenreCount + 1;
     this.#progress.value = totalShare;
-    this.#status.textContent = `${percent}% · ${this.#genreName}, жанр ${genreNumber} из ${this.#totalGenreCount}, артистов ${completedCount} из ${totalCount}. Можно играть`;
+    this.#status.textContent = language.pick(`${percent}% · ${this.#genreName}, жанр ${genreNumber} из ${this.#totalGenreCount}, артистов ${completedCount} из ${totalCount}. Можно играть`, `${percent}% · ${this.#genreName}, genre ${genreNumber} of ${this.#totalGenreCount}, artists ${completedCount} of ${totalCount}. You can keep playing`);
   }
 }

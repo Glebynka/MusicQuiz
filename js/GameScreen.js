@@ -76,7 +76,7 @@ class GameScreen extends EventTarget {
         break;
       case this.#giveUpButton:
         this.#game.loseRound();
-        await this.#finishRound("Не в этот раз");
+        await this.#finishRound(language.pick("Не в этот раз", "Not this time"));
         break;
       case this.#nextButton:
         await this.#continueGame();
@@ -136,10 +136,10 @@ class GameScreen extends EventTarget {
     this.#hintPanel.reset();
     this.#pointsMeter.reset(this.#game.availablePoints);
     this.#victory.hidden = true;
-    this.#roundNumber.textContent = `Раунд ${this.#game.roundNumber} из ${QuizGame.ROUND_COUNT}`;
+    this.#roundNumber.textContent = language.pick(`Раунд ${this.#game.roundNumber} из ${QuizGame.ROUND_COUNT}`, `Round ${this.#game.roundNumber} of ${QuizGame.ROUND_COUNT}`);
     this.#renderProgress();
     this.#setControlsEnabled(false);
-    this.#status.textContent = "Загружаю песню…";
+    this.#status.textContent = language.pick("Загружаю песню…", "Loading the song…");
     this.#screen.classList.add("loading");
     try {
       await this.#player.load(song.previewUrl);
@@ -156,13 +156,13 @@ class GameScreen extends EventTarget {
     this.#screen.classList.remove("loading");
 
     this.#setControlsEnabled(true);
-    this.#status.textContent = "Нажми и слушай";
+    this.#status.textContent = language.pick("Нажми и слушай", "Press and listen");
   }
 
   #showLoadError() {
 
     this.#game.loseRound();
-    this.#status.textContent = "Песня не загрузилась. Проверь интернет и нажми «Дальше».";
+    this.#status.textContent = language.pick("Песня не загрузилась. Проверь интернет и нажми «Дальше».", "The song did not load. Check your connection and press “Next”.");
     this.#showAnswer();
   }
 
@@ -173,7 +173,7 @@ class GameScreen extends EventTarget {
 
   async #skipStep() {
     this.#game.skipStep();
-    this.#status.textContent = "Слушай дальше";
+    this.#status.textContent = language.pick("Слушай дальше", "Keep listening");
     await this.#continueRound();
   }
 
@@ -185,7 +185,7 @@ class GameScreen extends EventTarget {
       return;
     }
 
-    this.#status.textContent = `Нет, это не «${guess.title}»`;
+    this.#status.textContent = language.pick(`Нет, это не «${guess.title}»`, `No, it is not “${guess.title}”`);
     this.#guessArea.classList.add("shaking");
     await this.#continueRound();
   }
@@ -203,11 +203,11 @@ class GameScreen extends EventTarget {
   #getVictoryText(guessResult) {
     switch (guessResult) {
       case GuessResult.ARTIST_ONLY:
-        return "Артист верный, половина очков";
+        return language.pick("Артист верный, половина очков", "Right artist, half the points");
       case GuessResult.TITLE_ONLY:
-        return "Название верное, половина очков";
+        return language.pick("Название верное, половина очков", "Right title, half the points");
       default:
-        return "Есть!";
+        return language.pick("Есть!", "Got it!");
     }
   }
 
@@ -223,7 +223,7 @@ class GameScreen extends EventTarget {
 
   async #continueRound() {
     if (this.#game.isRoundFinished) {
-      await this.#finishRound("Не в этот раз");
+      await this.#finishRound(language.pick("Не в этот раз", "Not this time"));
       return;
     }
 
@@ -243,12 +243,12 @@ class GameScreen extends EventTarget {
     this.#theme.showCover(song.coverUrl);
     this.#renderProgress();
     this.#showPicture(song);
-    const missedText = this.#game.isSourceAnswer ? "Это мем" : "Это была";
+    const missedText = this.#game.isSourceAnswer ? language.pick("Это мем", "The meme is") : language.pick("Это была", "It was");
     this.#result.textContent = isCorrect ? `+${this.#game.roundPoints}` : missedText;
-    this.#title.textContent = this.#game.isSourceAnswer ? song.source : song.title;
+    this.#title.textContent = this.#game.isSourceAnswer ? language.getSourceName(song.source) : song.title;
     this.#artist.textContent = this.#getSongDetails(song);
     this.#store.href = song.storeUrl;
-    this.#nextButton.textContent = this.#game.isLastRound ? "Итоги" : "Дальше";
+    this.#nextButton.textContent = this.#game.isLastRound ? language.pick("Итоги", "Results") : language.pick("Дальше", "Next");
     this.#guessArea.hidden = true;
     this.#answer.classList.toggle("correct", isCorrect);
     this.#answer.classList.toggle("with-gif", song.gif !== undefined);
@@ -278,7 +278,7 @@ class GameScreen extends EventTarget {
       return details;
     }
 
-    return `${song.source}. ${details}`;
+    return `${language.getSourceName(song.source)}. ${details}`;
   }
 
   async #continueGame() {
@@ -311,14 +311,14 @@ class GameScreen extends EventTarget {
   #getSkipText() {
     const nextDuration = QuizGame.SNIPPET_DURATIONS[this.#game.stepIndex + 1];
     if (nextDuration === undefined) {
-      return "Пропустить";
+      return language.pick("Пропустить", "Skip");
     }
 
-    return `Ещё ${this.#formatDuration(nextDuration)}: −${this.#game.nextStepCost}`;
+    return `${language.pick("Ещё", "More,")} ${this.#formatDuration(nextDuration)}: −${this.#game.nextStepCost}`;
   }
 
   #formatDuration(duration) {
-    return `${duration.toLocaleString("ru")} с`;
+    return `${duration.toLocaleString(language.locale)} ${language.pick("с", "s")}`;
   }
 
   #setControlsEnabled(isEnabled) {

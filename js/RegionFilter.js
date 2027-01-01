@@ -17,7 +17,7 @@ class RegionFilter {
     this.#russianArtistIds = new Set(russianArtistIds);
     const storedRegion = localStorage.getItem(RegionFilter.#STORAGE_KEY);
     const isKnownRegion = Object.values(MusicRegion).includes(storedRegion);
-    this.#region = isKnownRegion ? storedRegion : MusicRegion.MIXED;
+    this.#region = isKnownRegion ? storedRegion : language.pick(MusicRegion.MIXED, MusicRegion.FOREIGN);
   }
 
   get selectedOption() {

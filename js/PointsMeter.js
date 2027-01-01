@@ -38,7 +38,7 @@ class PointsMeter {
     this.#shownPoints = points;
     this.#container.style.setProperty("--points", points);
     this.#container.style.setProperty("--points-share", points / QuizGame.MAXIMUM_POINTS);
-    this.#number.setAttribute("aria-label", `${points} очков за ответ`);
+    this.#number.setAttribute("aria-label", language.pick(`${points} очков за ответ`, `${points} points for an answer`));
     this.#half.textContent = Math.round(points * QuizGame.PARTIAL_SHARE);
   }
 

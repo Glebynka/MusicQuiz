@@ -71,7 +71,7 @@ class TempoPicker extends EventTarget {
     const lastIndex = Math.max(1, this.#genres.length - 1);
     const share = this.#slider.valueAsNumber / lastIndex;
     this.#number.textContent = genre.tempo;
-    this.#details.textContent = `${genre.name}, песен: ${genre.songCount}`;
+    this.#details.textContent = `${genre.name}, ${language.pick("песен", "songs")}: ${genre.songCount}`;
     this.#slider.setAttribute("aria-valuetext", genre.name);
     this.#slider.style.setProperty("--volume", `${share * 100}%`);
     this.#pulse.style.setProperty("--beat", `${60 / genre.tempo}s`);

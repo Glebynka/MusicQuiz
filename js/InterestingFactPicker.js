@@ -6,20 +6,20 @@ class InterestingFactPicker {
   static #MINIMUM_SCORE = 2;
   static #CHOICE_COUNT = 3;
   static #MAXIMUM_QUOTE_COUNT = 3;
-  static #BORING_SECTION = /^(примечани|ссылк|литератур|источник|дискограф|фильмограф|список|состав|участник|наград|номинац|чарт|хит-парад|позици|сертифик|трек|видеограф|турне|концертн|сингл|альбом|студийн|см\. также|комментар)/iu;
-  static #GRIM_TOPIC = /нападени|насили|изнасил|убий|убит|самоуб|криминал|арест|тюрьм|смерт|умер|погиб|наркот|войн|национальной безопасности/iu;
+  static #BORING_SECTION = language.pick(/^(примечани|ссылк|литератур|источник|дискограф|фильмограф|список|состав|участник|наград|номинац|чарт|хит-парад|позици|сертифик|трек|видеограф|турне|концертн|сингл|альбом|студийн|см\. также|комментар)/iu, /^(?:notes|references|external links|further reading|sources|bibliography|discography|filmography|list|members|personnel|awards|accolades|nominations|charts?|certifications|track listing|videography|tours?|concert|singles|albums|studio|see also|commercial performance|release history|credits)/iu);
+  static #GRIM_TOPIC = language.pick(/нападени|насили|изнасил|убий|убит|самоуб|криминал|арест|тюрьм|смерт|умер|погиб|наркот|войн|национальной безопасности/iu, /assault|violen|rape|raping|murder|kill|suicid|criminal|arrest|prison|jail|death|died|dead|deceased|overdose|drug|cocaine|heroin|\bwar\b|abus|cancer/iu);
   static #SENTENCE_BORDER = /(?<=[.!?][»"]?)\s+(?=[«"\p{Lu}])/u;
   static #COMPLETE_SENTENCE = /^[«"\p{Lu}].*\p{L}{3,}[»")]?[.!?][»"]?$/u;
   static #SCORED_PATTERNS = Object.freeze([
-    { pattern: /скандал|судебн|(?<!\p{L})иск(?:а|у|ом|и)?(?!\p{L})|плагиат|обвин|запрет|запрещ|цензур/iu, score: 3 },
-    { pattern: /случайно|в шутку|розыгрыш|во сне|приснил|за (?:\S+ )?(?:минут|час|ноч)|по легенде|на спор/iu, score: 3 },
-    { pattern: /рекорд(?![-сз]|инг)|гиннес|(?:первы|первой|впервые).{0,40}в истории|самы[йм].{0,30}(?:в мире|в истории)/iu, score: 3 },
-    { pattern: /назва(?:ние|на|н|ли|ны)\s.{0,60}(?:в честь|происходит|означа|взят|отсыл)|в честь|псевдоним/iu, score: 3 },
-    { pattern: /вдохнов|посвя[тщ]|написа(?:л|на|ли).{0,40}(?:после|о том|во время)|основан[аы]? на/iu, score: 2 },
-    { pattern: /отказ|не хотел|не планир|ненавид|не любил|не понрав|поссор|ушёл из|уволен|бросил/iu, score: 2 },
-    { pattern: /работал[аи]? (?:продав|официант|грузчик|курьер|учител|таксист|уборщи|на заводе|в магазин|в кафе)|познаком|в детстве|в возрасте|подрабатыв|изначально|первоначально|на самом деле/iu, score: 2 },
-    { pattern: /чарт|hot 100|сертифи|лейбл|релиз|состоял|платинов|тираж|студийн|величайш|лучших|рейтинг|опрос|рецензи|критик/iu, score: -3 },
-    { pattern: /^(?:он|она|они|также|однако|но|это|этот|его|её|их|такой|кроме того|затем)(?!\p{L})/iu, score: -1 }
+    { pattern: language.pick(/скандал|судебн|(?<!\p{L})иск(?:а|у|ом|и)?(?!\p{L})|плагиат|обвин|запрет|запрещ|цензур/iu, /scandal|lawsuit|sued|plagiari|accus|banned|censor|controvers/iu), score: 3 },
+    { pattern: language.pick(/случайно|в шутку|розыгрыш|во сне|приснил|за (?:\S+ )?(?:минут|час|ноч)|по легенде|на спор/iu, /accident(?:al)?ly|by accident|as a joke|prank|in a dream|dreamt|dreamed|in (?:\S+ )?(?:minutes|hours?)\b|overnight|legend has it|on a dare|a bet\b/iu), score: 3 },
+    { pattern: language.pick(/рекорд(?![-сз]|инг)|гиннес|(?:первы|первой|впервые).{0,40}в истории|самы[йм].{0,30}(?:в мире|в истории)/iu, /world record|guinness|first.{0,40}in history|(?:most|longest|shortest|youngest|oldest|largest|biggest|fastest).{0,30}(?:in the world|in history|of all time|ever)/iu), score: 3 },
+    { pattern: language.pick(/назва(?:ние|на|н|ли|ны)\s.{0,60}(?:в честь|происходит|означа|взят|отсыл)|в честь|псевдоним/iu, /named after|name (?:comes|came|is|was|refers|derives)|in honou?r of|pseudonym|stage name|title (?:comes|refers|is a reference)/iu), score: 3 },
+    { pattern: language.pick(/вдохнов|посвя[тщ]|написа(?:л|на|ли).{0,40}(?:после|о том|во время)|основан[аы]? на/iu, /inspired|dedicated to|wrote.{0,40}(?:after|about|while|during)|written.{0,40}(?:after|about|while|during)|based on/iu), score: 2 },
+    { pattern: language.pick(/отказ|не хотел|не планир|ненавид|не любил|не понрав|поссор|ушёл из|уволен|бросил/iu, /refus|turned down|rejected|did not want|didn't want|hated|disliked|fell out|fired|quit\b|dropped out|walked out/iu), score: 2 },
+    { pattern: language.pick(/работал[аи]? (?:продав|официант|грузчик|курьер|учител|таксист|уборщи|на заводе|в магазин|в кафе)|познаком|в детстве|в возрасте|подрабатыв|изначально|первоначально|на самом деле/iu, /worked (?:as|at|in)|met (?:at|in|while|when|through)|childhood|as a child|at (?:the )?age|originally|initially|actually/iu), score: 2 },
+    { pattern: language.pick(/чарт|hot 100|сертифи|лейбл|релиз|состоял|платинов|тираж|студийн|величайш|лучших|рейтинг|опрос|рецензи|критик/iu, /chart|hot 100|certifi|label|release|consisted|platinum|copies|studio album|greatest|\bbest\b|rating|poll|review|critic/iu), score: -3 },
+    { pattern: language.pick(/^(?:он|она|они|также|однако|но|это|этот|его|её|их|такой|кроме того|затем)(?!\p{L})/iu, /^(?:he|she|they|it|also|however|but|this|these|his|her|their|its|additionally|then|in addition)\b/iu), score: -1 }
   ]);
 
   pickSentence(article) {
@@ -79,7 +79,8 @@ class InterestingFactPicker {
     const openingQuoteCount = sentence.split("«").length - 1;
     const closingQuoteCount = sentence.split("»").length - 1;
     const hasGoodQuotes = openingQuoteCount === closingQuoteCount && openingQuoteCount <= InterestingFactPicker.#MAXIMUM_QUOTE_COUNT;
-    return isGoodLength && hasGoodQuotes && !InterestingFactPicker.#GRIM_TOPIC.test(sentence) && InterestingFactPicker.#COMPLETE_SENTENCE.test(sentence);
+    const hasPairedStraightQuotes = sentence.split('"').length % 2 === 1;
+    return isGoodLength && hasGoodQuotes && hasPairedStraightQuotes && !InterestingFactPicker.#GRIM_TOPIC.test(sentence) && InterestingFactPicker.#COMPLETE_SENTENCE.test(sentence);
   }
 
   #rateSentence(sentence) {

@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c10">
   <title>Music Quiz</title>
+  <meta name="description" content="Узнаешь песню за полсекунды? Музыкальный квиз: мемы, хиты, саундтреки и десятки жанров. Бесплатно, прямо в браузере.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Music Quiz">
+  <meta property="og:title" content="Music Quiz">
+  <meta property="og:description" content="Узнаешь песню за полсекунды? Музыкальный квиз: мемы, хиты, саундтреки и десятки жанров. Бесплатно, прямо в браузере.">
+  <meta property="og:url" content="https://glebynka.github.io/MusicQuiz/">
+  <meta property="og:image" content="https://glebynka.github.io/MusicQuiz/preview/preview-ru.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="preview/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="preview/icon-180.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,11 +40,12 @@
   <canvas id="celebration" class="celebration" aria-hidden="true"></canvas>
 
   <header class="topbar">
-    <button id="home" class="brand" type="button" aria-label="Music Quiz, к выбору жанра">Music Quiz</button>
+    <button id="home" class="brand" type="button" aria-label="Music Quiz, к выбору жанра" data-en-label="Music Quiz, back to genres">Music Quiz</button>
     <div id="scoreboard" class="scoreboard" hidden>
-      <span class="chip">Очки <b id="score">0</b></span>
-      <span class="chip">Серия <b id="streak">0</b></span>
+      <span class="chip"><span data-en="Score">Очки</span> <b id="score">0</b></span>
+      <span class="chip"><span data-en="Streak">Серия</span> <b id="streak">0</b></span>
     </div>
+    <button id="language" class="language" type="button" lang="en" data-en="Русский" aria-label="Switch to English" data-en-label="Переключить на русский">English</button>
   </header>
 
   <main>
@@ -41,55 +55,55 @@
           <img id="character-picture" alt="">
           <figcaption id="character-caption"></figcaption>
         </figure>
-        <h1>Узнаешь песню за&nbsp;полсекунды?</h1>
+        <h1 data-en="Can you name a song in half a second?">Узнаешь песню за&nbsp;полсекунды?</h1>
         <p id="difficulty-description" class="lead" role="status"></p>
         <p id="home-message" class="lead" role="status"></p>
       </div>
       <fieldset id="region-picker" class="option-picker">
-        <legend>Какая музыка</legend>
-        <label><input type="radio" name="region" value="foreign"><span>Зарубежное</span></label>
-        <label><input type="radio" name="region" value="mixed"><span>Смешанное</span></label>
-        <label><input type="radio" name="region" value="russian"><span>Русское</span></label>
+        <legend data-en="Which music">Какая музыка</legend>
+        <label><input type="radio" name="region" value="foreign"><span data-en="International">Зарубежное</span></label>
+        <label><input type="radio" name="region" value="mixed"><span data-en="Mixed">Смешанное</span></label>
+        <label><input type="radio" name="region" value="russian"><span data-en="Russian">Русское</span></label>
       </fieldset>
       <fieldset id="popularity-picker" class="option-picker">
-        <legend>Сложность: сколько популярных песен артиста участвует</legend>
-        <label><input type="radio" name="popularity" value="10"><span>Топ 10</span></label>
-        <label><input type="radio" name="popularity" value="20"><span>Топ 20</span></label>
-        <label><input type="radio" name="popularity" value="50"><span>Топ 50</span></label>
-        <label><input type="radio" name="popularity" value="100"><span>Топ 100</span></label>
+        <legend data-en="Difficulty: how many of each artist's popular songs are in play">Сложность: сколько популярных песен артиста участвует</legend>
+        <label><input type="radio" name="popularity" value="10"><span data-en="Top 10">Топ 10</span></label>
+        <label><input type="radio" name="popularity" value="20"><span data-en="Top 20">Топ 20</span></label>
+        <label><input type="radio" name="popularity" value="50"><span data-en="Top 50">Топ 50</span></label>
+        <label><input type="radio" name="popularity" value="100"><span data-en="Top 100">Топ 100</span></label>
       </fieldset>
       <div class="picker-buttons">
-        <button id="open-tempo" class="button" type="button">Играть по темпу (BPM)</button>
-        <button id="open-key" class="button" type="button">Играть по тональности</button>
+        <button id="open-tempo" class="button" type="button" data-en="Play by tempo (BPM)">Играть по темпу (BPM)</button>
+        <button id="open-key" class="button" type="button" data-en="Play by key">Играть по тональности</button>
       </div>
       <div class="shuffle-panel">
         <button id="shuffle-soundtracks" class="button" type="button"></button>
-        <progress id="shuffle-progress" max="1" value="0" aria-label="Обновление саундтреков" hidden></progress>
+        <progress id="shuffle-progress" max="1" value="0" aria-label="Обновление саундтреков" data-en-label="Soundtrack update" hidden></progress>
         <p id="shuffle-status" role="status"></p>
       </div>
-      <p class="rules">10 песен. Чем раньше угадаешь, тем больше очков.</p>
+      <p class="rules" data-en="10 songs. The sooner you guess, the more points you get.">10 песен. Чем раньше угадаешь, тем больше очков.</p>
       <div id="genre-grid" class="genre-grid"></div>
     </section>
 
     <section id="tempo-screen" class="screen picker" hidden>
-      <h2>Выбери темп</h2>
-      <button id="tempo-pulse" class="tempo-pulse" type="button" aria-label="Послушать темп"><b id="tempo-number"></b><span>BPM</span></button>
+      <h2 data-en="Pick a tempo">Выбери темп</h2>
+      <button id="tempo-pulse" class="tempo-pulse" type="button" aria-label="Послушать темп" data-en-label="Listen to the tempo"><b id="tempo-number"></b><span>BPM</span></button>
       <p id="tempo-details" class="lead" aria-live="polite"></p>
-      <input id="tempo-slider" class="slider" type="range" min="0" aria-label="Темп">
-      <button id="tempo-start" class="button primary" type="button">Играть</button>
+      <input id="tempo-slider" class="slider" type="range" min="0" aria-label="Темп" data-en-label="Tempo">
+      <button id="tempo-start" class="button primary" type="button" data-en="Play">Играть</button>
     </section>
 
     <section id="key-screen" class="screen picker" hidden>
-      <h2>Выбери тональность</h2>
+      <h2 data-en="Pick a key">Выбери тональность</h2>
       <div id="key-circle" class="key-circle">
         <div class="key-center" aria-live="polite"><b id="key-name"></b><span id="key-details"></span></div>
       </div>
-      <div class="actions" role="group" aria-label="Лад">
-        <button id="key-major" class="button" type="button">Мажор</button>
-        <button id="key-minor" class="button" type="button">Минор</button>
+      <div class="actions" role="group" aria-label="Лад" data-en-label="Mode">
+        <button id="key-major" class="button" type="button" data-en="Major">Мажор</button>
+        <button id="key-minor" class="button" type="button" data-en="Minor">Минор</button>
       </div>
-      <button id="key-start" class="button primary" type="button">Играть</button>
-      <p class="note">Тональность определена по звуку автоматически и иногда ошибается.</p>
+      <button id="key-start" class="button primary" type="button" data-en="Play">Играть</button>
+      <p class="note" data-en="The key is detected from the audio automatically and is sometimes wrong.">Тональность определена по звуку автоматически и иногда ошибается.</p>
     </section>
 
     <section id="game-screen" class="screen game" hidden>
@@ -100,16 +114,16 @@
 
       <div class="stage">
         <canvas id="wave" width="560" height="560" aria-hidden="true"></canvas>
-        <button id="play" class="play" type="button" aria-label="Слушать отрывок">
+        <button id="play" class="play" type="button" aria-label="Слушать отрывок" data-en-label="Play the snippet">
           <span id="victory" class="victory" aria-hidden="true" hidden></span>
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 11.5c0-2 2.200-3.200 3.900-2.100l17 11.600c1.500 1 1.500 3.200 0 4.200l-17 11.600c-1.700 1.100-3.900-.1-3.900-2.100z" transform="translate(-2 .9)"/></svg>
         </button>
       </div>
       <label class="volume">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4z"/><path class="volume-waves" d="M15 9a4.200 4.200 0 0 1 0 6M17.600 6.500a7.800 7.800 0 0 1 0 11"/></svg>
-        <input id="volume" class="slider" type="range" min="0" max="100" aria-label="Громкость">
+        <input id="volume" class="slider" type="range" min="0" max="100" aria-label="Громкость" data-en-label="Volume">
       </label>
-      <button id="cats-toggle" class="hint cats-toggle" type="button" aria-pressed="false">Котики</button>
+      <button id="cats-toggle" class="hint cats-toggle" type="button" aria-pressed="false" data-en="Cats">Котики</button>
       <div id="cats" class="cats" aria-hidden="true" hidden></div>
       <p id="status" class="status" role="status"></p>
       <div id="steps" class="steps" aria-hidden="true"></div>
@@ -118,24 +132,24 @@
         <div id="points-meter" class="points-meter">
           <p class="points-line">
             <span id="points" class="points" role="img"></span>
-            <span>за ответ<span id="partial-points">, <b id="half-points"></b> за половину</span></span>
+            <span><span data-en="for an answer">за ответ</span><span id="partial-points">, <b id="half-points"></b> <span data-en="for half">за половину</span></span></span>
           </p>
           <div class="points-bar" aria-hidden="true"><i></i></div>
           <div id="point-losses" class="point-losses" aria-hidden="true"></div>
         </div>
         <div class="search">
-          <input id="guess" type="text" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list" aria-label="Название песни или артист" placeholder="Название песни или артист" autocomplete="off" spellcheck="false">
-          <ul id="suggestions" class="suggestions" role="listbox" aria-label="Подходящие песни" hidden></ul>
+          <input id="guess" type="text" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list" aria-label="Название песни или артист" data-en-label="Song title or artist" placeholder="Название песни или артист" autocomplete="off" spellcheck="false">
+          <ul id="suggestions" class="suggestions" role="listbox" aria-label="Подходящие песни" data-en-label="Matching songs" hidden></ul>
         </div>
-        <div class="hints" role="group" aria-label="Подсказки">
-          <button id="hint-year" class="hint" type="button">Год <small></small></button>
-          <button id="hint-letters" class="hint" type="button">Буквы артиста <small></small></button>
-          <button id="hint-fact" class="hint" type="button">Факт <small></small></button>
+        <div class="hints" role="group" aria-label="Подсказки" data-en-label="Hints">
+          <button id="hint-year" class="hint" type="button"><span data-en="Year">Год</span> <small></small></button>
+          <button id="hint-letters" class="hint" type="button"><span data-en="Artist letters">Буквы артиста</span> <small></small></button>
+          <button id="hint-fact" class="hint" type="button"><span data-en="Fact">Факт</span> <small></small></button>
         </div>
         <div id="hint-text" class="hint-text" aria-live="polite"></div>
         <div class="actions">
-          <button id="skip" class="button" type="button">Пропустить</button>
-          <button id="give-up" class="button" type="button">Сдаюсь</button>
+          <button id="skip" class="button" type="button" data-en="Skip">Пропустить</button>
+          <button id="give-up" class="button" type="button" data-en="Give up">Сдаюсь</button>
         </div>
       </div>
 
@@ -146,9 +160,9 @@
           <p id="result" class="result"></p>
           <h3 id="title"></h3>
           <p id="artist" class="artist"></p>
-          <a id="store" target="_blank" rel="noopener">Слушать в Apple Music</a>
+          <a id="store" target="_blank" rel="noopener" data-en="Listen on Apple Music">Слушать в Apple Music</a>
         </div>
-        <button id="next" class="button primary" type="button">Дальше</button>
+        <button id="next" class="button primary" type="button" data-en="Next">Дальше</button>
       </article>
     </section>
 
@@ -165,17 +179,19 @@
         <svg class="tea" viewBox="0 0 64 64" aria-hidden="true"><path class="steam" d="M22 22c-4-5 4-8 0-14M32 22c-4-5 4-8 0-14M42 22c-4-5 4-8 0-14"/><path d="M12 28h38v12a16 16 0 0 1-16 16h-6a16 16 0 0 1-16-16z"/><path class="handle" d="M50 32h3a6 6 0 0 1 0 13h-4"/></svg>
         <div>
           <b id="break-title"></b>
-          <progress id="break-progress" aria-label="Обновление песен"></progress>
+          <progress id="break-progress" aria-label="Обновление песен" data-en-label="Song update"></progress>
           <span id="break-details" role="status"></span>
         </div>
       </div>
       <div class="actions">
-        <button id="again" class="button primary" type="button">Сыграть ещё раз</button>
-        <button id="choose-genre" class="button" type="button">Выбрать жанр</button>
+        <button id="again" class="button primary" type="button" data-en="Play again">Сыграть ещё раз</button>
+        <button id="choose-genre" class="button" type="button" data-en="Choose a genre">Выбрать жанр</button>
       </div>
     </section>
   </main>
 
+  <script src="js/englishTexts.js"></script>
+  <script src="js/Language.js"></script>
   <script src="js/genres.js"></script>
   <script src="js/SongChunkLoader.js"></script>
   <script src="js/AppleMusicClient.js"></script>

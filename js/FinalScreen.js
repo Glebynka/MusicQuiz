@@ -33,9 +33,9 @@ class FinalScreen extends EventTarget {
   show() {
     const isNewRecord = this.#game.saveRecord();
     this.#genre.textContent = this.#game.genreName;
-    this.#score.textContent = this.#game.score.toLocaleString("ru");
-    this.#summary.textContent = `Угадано ${this.#game.correctCount} из ${QuizGame.ROUND_COUNT}`;
-    this.#record.textContent = isNewRecord ? "Новый рекорд!" : `Рекорд: ${this.#game.record.toLocaleString("ru")}`;
+    this.#score.textContent = this.#game.score.toLocaleString(language.locale);
+    this.#summary.textContent = language.pick(`Угадано ${this.#game.correctCount} из ${QuizGame.ROUND_COUNT}`, `${this.#game.correctCount} of ${QuizGame.ROUND_COUNT} correct`);
+    this.#record.textContent = isNewRecord ? language.pick("Новый рекорд!", "New record!") : `${language.pick("Рекорд", "Record")}: ${this.#game.record.toLocaleString(language.locale)}`;
     this.#showVerdict();
     this.#screen.hidden = false;
     if (isNewRecord) {

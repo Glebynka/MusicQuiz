@@ -105,7 +105,7 @@ class HomeScreen extends EventTarget {
     const isFeatured = isSeasonal || HomeScreen.#FEATURED_GENRE_IDS.includes(summary.id);
     card.classList.toggle("featured", isFeatured);
     name.className = "genre-name";
-    name.textContent = summary.name;
+    name.textContent = language.getGenreName(summary);
     covers.className = "genre-covers";
     for (const coverUrl of summary.coverUrls) {
       const cover = this.#createCover(coverUrl);
@@ -149,7 +149,7 @@ class HomeScreen extends EventTarget {
   #updateRecords() {
     for (const [genreId, label] of this.#recordLabels) {
       const record = this.#records.getRecord(this.#catalog.getRecordId(genreId));
-      label.textContent = record > 0 ? `Рекорд ${record}` : "";
+      label.textContent = record > 0 ? `${language.pick("Рекорд", "Record")} ${record}` : "";
     }
   }
 }

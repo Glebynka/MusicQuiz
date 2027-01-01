@@ -42,7 +42,7 @@ class SuggestionField extends EventTarget {
   }
 
   showQuestion() {
-    const question = this.#game.isSourceAnswer ? "Какой это мем?" : "Название песни или артист";
+    const question = this.#game.isSourceAnswer ? language.pick("Какой это мем?", "Which meme is it?") : language.pick("Название песни или артист", "Song title or artist");
     this.#input.placeholder = question;
     this.#input.setAttribute("aria-label", question);
   }

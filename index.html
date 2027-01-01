@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c10">
+  <title>Music Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="glow glow-first"></span>
+    <span class="glow glow-second"></span>
+    <span class="glow glow-third"></span>
+  </div>
+  <div id="backdrop" class="backdrop" aria-hidden="true">
+    <img id="scene-sky" class="scene" alt="">
+    <img id="scene" class="scene" alt="">
+    <div id="sky-actors" class="scene-actors"></div>
+  </div>
+  <div id="foreground" class="foreground" aria-hidden="true">
+    <div id="street-actors" class="scene-actors">
+      <img id="scene-middle" class="scene" alt="">
+      <img id="scene-front" class="scene" alt="">
+    </div>
+  </div>
+  <canvas id="celebration" class="celebration" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <button id="home" class="brand" type="button" aria-label="Music Quiz, к выбору жанра">Music Quiz</button>
+    <div id="scoreboard" class="scoreboard" hidden>
+      <span class="chip">Очки <b id="score">0</b></span>
+      <span class="chip">Серия <b id="streak">0</b></span>
+    </div>
+  </header>
+
+  <main>
+    <section id="home-screen" class="screen">
+      <div class="hero">
+        <figure id="character" class="character">
+          <img id="character-picture" alt="">
+          <figcaption id="character-caption"></figcaption>
+        </figure>
+        <h1>Узнаешь песню за&nbsp;полсекунды?</h1>
+        <p id="difficulty-description" class="lead" role="status"></p>
+        <p id="home-message" class="lead" role="status"></p>
+      </div>
+      <fieldset id="region-picker" class="option-picker">
+        <legend>Какая музыка</legend>
+        <label><input type="radio" name="region" value="foreign"><span>Зарубежное</span></label>
+        <label><input type="radio" name="region" value="mixed"><span>Смешанное</span></label>
+        <label><input type="radio" name="region" value="russian"><span>Русское</span></label>
+      </fieldset>
+      <fieldset id="popularity-picker" class="option-picker">
+        <legend>Сложность: сколько популярных песен артиста участвует</legend>
+        <label><input type="radio" name="popularity" value="10"><span>Топ 10</span></label>
+        <label><input type="radio" name="popularity" value="20"><span>Топ 20</span></label>
+        <label><input type="radio" name="popularity" value="50"><span>Топ 50</span></label>
+        <label><input type="radio" name="popularity" value="100"><span>Топ 100</span></label>
+      </fieldset>
+      <div class="picker-buttons">
+        <button id="open-tempo" class="button" type="button">Играть по темпу (BPM)</button>
+        <button id="open-key" class="button" type="button">Играть по тональности</button>
+      </div>
+      <div class="shuffle-panel">
+        <button id="shuffle-soundtracks" class="button" type="button"></button>
+        <progress id="shuffle-progress" max="1" value="0" aria-label="Обновление саундтреков" hidden></progress>
+        <p id="shuffle-status" role="status"></p>
+      </div>
+      <p class="rules">10 песен. Чем раньше угадаешь, тем больше очков.</p>
+      <div id="genre-grid" class="genre-grid"></div>
+    </section>
+
+    <section id="tempo-screen" class="screen picker" hidden>
+      <h2>Выбери темп</h2>
+      <button id="tempo-pulse" class="tempo-pulse" type="button" aria-label="Послушать темп"><b id="tempo-number"></b><span>BPM</span></button>
+      <p id="tempo-details" class="lead" aria-live="polite"></p>
+      <input id="tempo-slider" class="slider" type="range" min="0" aria-label="Темп">
+      <button id="tempo-start" class="button primary" type="button">Играть</button>
+    </section>
+
+    <section id="key-screen" class="screen picker" hidden>
+      <h2>Выбери тональность</h2>
+      <div id="key-circle" class="key-circle">
+        <div class="key-center" aria-live="polite"><b id="key-name"></b><span id="key-details"></span></div>
+      </div>
+      <div class="actions" role="group" aria-label="Лад">
+        <button id="key-major" class="button" type="button">Мажор</button>
+        <button id="key-minor" class="button" type="button">Минор</button>
+      </div>
+      <button id="key-start" class="button primary" type="button">Играть</button>
+      <p class="note">Тональность определена по звуку автоматически и иногда ошибается.</p>
+    </section>
+
+    <section id="game-screen" class="screen game" hidden>
+      <div class="round-heading">
+        <h2 id="genre-name"></h2>
+        <span id="round-number"></span>
+      </div>
+
+      <div class="stage">
+        <canvas id="wave" width="560" height="560" aria-hidden="true"></canvas>
+        <button id="play" class="play" type="button" aria-label="Слушать отрывок">
+          <span id="victory" class="victory" aria-hidden="true" hidden></span>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 11.5c0-2 2.200-3.200 3.900-2.100l17 11.600c1.500 1 1.500 3.200 0 4.200l-17 11.600c-1.700 1.100-3.900-.1-3.900-2.100z" transform="translate(-2 .9)"/></svg>
+        </button>
+      </div>
+      <label class="volume">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4z"/><path class="volume-waves" d="M15 9a4.200 4.200 0 0 1 0 6M17.600 6.500a7.800 7.800 0 0 1 0 11"/></svg>
+        <input id="volume" class="slider" type="range" min="0" max="100" aria-label="Громкость">
+      </label>
+      <button id="cats-toggle" class="hint cats-toggle" type="button" aria-pressed="false">Котики</button>
+      <div id="cats" class="cats" aria-hidden="true" hidden></div>
+      <p id="status" class="status" role="status"></p>
+      <div id="steps" class="steps" aria-hidden="true"></div>
+
+      <div id="guess-area" class="guess-area">
+        <div id="points-meter" class="points-meter">
+          <p class="points-line">
+            <span id="points" class="points" role="img"></span>
+            <span>за ответ<span id="partial-points">, <b id="half-points"></b> за половину</span></span>
+          </p>
+          <div class="points-bar" aria-hidden="true"><i></i></div>
+          <div id="point-losses" class="point-losses" aria-hidden="true"></div>
+        </div>
+        <div class="search">
+          <input id="guess" type="text" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list" aria-label="Название песни или артист" placeholder="Название песни или артист" autocomplete="off" spellcheck="false">
+          <ul id="suggestions" class="suggestions" role="listbox" aria-label="Подходящие песни" hidden></ul>
+        </div>
+        <div class="hints" role="group" aria-label="Подсказки">
+          <button id="hint-year" class="hint" type="button">Год <small></small></button>
+          <button id="hint-letters" class="hint" type="button">Буквы артиста <small></small></button>
+          <button id="hint-fact" class="hint" type="button">Факт <small></small></button>
+        </div>
+        <div id="hint-text" class="hint-text" aria-live="polite"></div>
+        <div class="actions">
+          <button id="skip" class="button" type="button">Пропустить</button>
+          <button id="give-up" class="button" type="button">Сдаюсь</button>
+        </div>
+      </div>
+
+      <article id="answer" class="answer" hidden>
+        <img id="cover" class="cover" crossorigin="anonymous" alt="">
+        <img id="meme-gif" class="meme-gif" alt="" hidden>
+        <div class="answer-text">
+          <p id="result" class="result"></p>
+          <h3 id="title"></h3>
+          <p id="artist" class="artist"></p>
+          <a id="store" target="_blank" rel="noopener">Слушать в Apple Music</a>
+        </div>
+        <button id="next" class="button primary" type="button">Дальше</button>
+      </article>
+    </section>
+
+    <section id="final-screen" class="screen final" hidden>
+      <p id="final-genre" class="lead"></p>
+      <p id="final-score" class="final-score"></p>
+      <h2 id="final-summary"></h2>
+      <p id="final-record" class="lead"></p>
+      <div id="final-verdict" class="final-verdict" hidden>
+        <b id="verdict-title"></b>
+        <p id="verdict-text"></p>
+      </div>
+      <div id="break-panel" class="break-panel" hidden>
+        <svg class="tea" viewBox="0 0 64 64" aria-hidden="true"><path class="steam" d="M22 22c-4-5 4-8 0-14M32 22c-4-5 4-8 0-14M42 22c-4-5 4-8 0-14"/><path d="M12 28h38v12a16 16 0 0 1-16 16h-6a16 16 0 0 1-16-16z"/><path class="handle" d="M50 32h3a6 6 0 0 1 0 13h-4"/></svg>
+        <div>
+          <b id="break-title"></b>
+          <progress id="break-progress" aria-label="Обновление песен"></progress>
+          <span id="break-details" role="status"></span>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="again" class="button primary" type="button">Сыграть ещё раз</button>
+        <button id="choose-genre" class="button" type="button">Выбрать жанр</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/genres.js"></script>
+  <script src="js/SongChunkLoader.js"></script>
+  <script src="js/AppleMusicClient.js"></script>
+  <script src="js/UpdatedSongStorage.js"></script>
+  <script src="js/SongUpdater.js"></script>
+  <script src="js/BreakPanel.js"></script>
+  <script src="js/SeasonCalendar.js"></script>
+  <script src="js/PlayedSongStorage.js"></script>
+  <script src="js/ArtistSongbook.js"></script>
+  <script src="js/RegionFilter.js"></script>
+  <script src="js/PopularityFilter.js"></script>
+  <script src="js/OptionPicker.js"></script>
+  <script src="js/HomeBackdrop.js"></script>
+  <script src="js/SongCatalog.js"></script>
+  <script src="js/RecordStorage.js"></script>
+  <script src="js/QuizGame.js"></script>
+  <script src="js/SnippetPlayer.js"></script>
+  <script src="js/TonePlayer.js"></script>
+  <script src="js/VolumeControl.js"></script>
+  <script src="js/PaletteReader.js"></script>
+  <script src="js/AmbientTheme.js"></script>
+  <script src="js/WaveVisualizer.js"></script>
+  <script src="js/DancingCats.js"></script>
+  <script src="js/Celebration.js"></script>
+  <script src="js/PointsMeter.js"></script>
+  <script src="js/SuggestionField.js"></script>
+  <script src="js/InterestingFactPicker.js"></script>
+  <script src="js/HintProvider.js"></script>
+  <script src="js/HintPanel.js"></script>
+  <script src="js/SceneCast.js"></script>
+  <script src="js/SceneActor.js"></script>
+  <script src="js/SceneActorPool.js"></script>
+  <script src="js/SceneParallax.js"></script>
+  <script src="js/HomeScreen.js"></script>
+  <script src="js/TempoPicker.js"></script>
+  <script src="js/KeyPicker.js"></script>
+  <script src="js/GameScreen.js"></script>
+  <script src="js/GenerationVerdict.js"></script>
+  <script src="js/FinalScreen.js"></script>
+  <script src="js/QuizApp.js"></script>
+  <script src="js/SoundtrackShuffler.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

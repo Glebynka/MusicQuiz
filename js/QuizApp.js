@@ -10,9 +10,10 @@ class QuizApp {
   #keyPicker;
   #gameScreen;
   #finalScreen;
+  #playerCounter;
   #isLoading = false;
 
-  constructor(game, catalog, breakPanel, homeScreen, tempoPicker, keyPicker, gameScreen, finalScreen) {
+  constructor(game, catalog, breakPanel, homeScreen, tempoPicker, keyPicker, gameScreen, finalScreen, playerCounter) {
     this.#game = game;
     this.#catalog = catalog;
     this.#breakPanel = breakPanel;
@@ -21,6 +22,7 @@ class QuizApp {
     this.#keyPicker = keyPicker;
     this.#gameScreen = gameScreen;
     this.#finalScreen = finalScreen;
+    this.#playerCounter = playerCounter;
     this.#homeButton.addEventListener("click", this);
     homeScreen.addEventListener("genrechosen", this);
     homeScreen.addEventListener("tempochosen", this);
@@ -80,6 +82,7 @@ class QuizApp {
       this.#homeScreen.hideLoading();
     }
 
+    this.#playerCounter.countPlayer();
     this.#hideScreens();
     window.scrollTo(0, 0);
     await this.#gameScreen.show();

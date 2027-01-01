@@ -528,6 +528,10 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
+.scoreboard:not([hidden]) + .player-count {
+  display: none;
+}
+
 .screen {
   padding-bottom: 48px;
   animation: enter 0.6s var(--spring);

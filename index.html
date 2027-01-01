@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="preview/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="preview/icon-180.png">
-  <link rel="stylesheet" href="style.css?version=3">
+  <link rel="stylesheet" href="style.css?version=4">
 </head>
 <body>
   <div class="ambient" aria-hidden="true">
@@ -45,6 +45,7 @@
       <span class="chip"><span data-en="Score">Очки</span> <b id="score">0</b></span>
       <span class="chip"><span data-en="Streak">Серия</span> <b id="streak">0</b></span>
     </div>
+    <span id="player-count" class="chip player-count" hidden></span>
   </header>
 
   <main>
@@ -196,49 +197,50 @@
     </section>
   </main>
 
-  <script src="js/englishTexts.js?version=3"></script>
-  <script src="js/Language.js?version=3"></script>
-  <script src="js/genres.js?version=3"></script>
-  <script src="js/SongChunkLoader.js?version=3"></script>
-  <script src="js/AppleMusicClient.js?version=3"></script>
-  <script src="js/UpdatedSongStorage.js?version=3"></script>
-  <script src="js/SongUpdater.js?version=3"></script>
-  <script src="js/BreakPanel.js?version=3"></script>
-  <script src="js/SeasonCalendar.js?version=3"></script>
-  <script src="js/PlayedSongStorage.js?version=3"></script>
-  <script src="js/ArtistSongbook.js?version=3"></script>
-  <script src="js/RegionFilter.js?version=3"></script>
-  <script src="js/PopularityFilter.js?version=3"></script>
-  <script src="js/OptionPicker.js?version=3"></script>
-  <script src="js/HomeBackdrop.js?version=3"></script>
-  <script src="js/SongCatalog.js?version=3"></script>
-  <script src="js/RecordStorage.js?version=3"></script>
-  <script src="js/QuizGame.js?version=3"></script>
-  <script src="js/SnippetPlayer.js?version=3"></script>
-  <script src="js/TonePlayer.js?version=3"></script>
-  <script src="js/VolumeControl.js?version=3"></script>
-  <script src="js/PaletteReader.js?version=3"></script>
-  <script src="js/AmbientTheme.js?version=3"></script>
-  <script src="js/WaveVisualizer.js?version=3"></script>
-  <script src="js/DancingCats.js?version=3"></script>
-  <script src="js/Celebration.js?version=3"></script>
-  <script src="js/PointsMeter.js?version=3"></script>
-  <script src="js/SuggestionField.js?version=3"></script>
-  <script src="js/InterestingFactPicker.js?version=3"></script>
-  <script src="js/HintProvider.js?version=3"></script>
-  <script src="js/HintPanel.js?version=3"></script>
-  <script src="js/SceneCast.js?version=3"></script>
-  <script src="js/SceneActor.js?version=3"></script>
-  <script src="js/SceneActorPool.js?version=3"></script>
-  <script src="js/SceneParallax.js?version=3"></script>
-  <script src="js/HomeScreen.js?version=3"></script>
-  <script src="js/TempoPicker.js?version=3"></script>
-  <script src="js/KeyPicker.js?version=3"></script>
-  <script src="js/GameScreen.js?version=3"></script>
-  <script src="js/GenerationVerdict.js?version=3"></script>
-  <script src="js/FinalScreen.js?version=3"></script>
-  <script src="js/QuizApp.js?version=3"></script>
-  <script src="js/SoundtrackShuffler.js?version=3"></script>
-  <script src="js/main.js?version=3"></script>
+  <script src="js/englishTexts.js?version=4"></script>
+  <script src="js/Language.js?version=4"></script>
+  <script src="js/genres.js?version=4"></script>
+  <script src="js/SongChunkLoader.js?version=4"></script>
+  <script src="js/AppleMusicClient.js?version=4"></script>
+  <script src="js/UpdatedSongStorage.js?version=4"></script>
+  <script src="js/SongUpdater.js?version=4"></script>
+  <script src="js/BreakPanel.js?version=4"></script>
+  <script src="js/SeasonCalendar.js?version=4"></script>
+  <script src="js/PlayedSongStorage.js?version=4"></script>
+  <script src="js/ArtistSongbook.js?version=4"></script>
+  <script src="js/RegionFilter.js?version=4"></script>
+  <script src="js/PopularityFilter.js?version=4"></script>
+  <script src="js/OptionPicker.js?version=4"></script>
+  <script src="js/HomeBackdrop.js?version=4"></script>
+  <script src="js/SongCatalog.js?version=4"></script>
+  <script src="js/RecordStorage.js?version=4"></script>
+  <script src="js/QuizGame.js?version=4"></script>
+  <script src="js/SnippetPlayer.js?version=4"></script>
+  <script src="js/TonePlayer.js?version=4"></script>
+  <script src="js/VolumeControl.js?version=4"></script>
+  <script src="js/PaletteReader.js?version=4"></script>
+  <script src="js/AmbientTheme.js?version=4"></script>
+  <script src="js/WaveVisualizer.js?version=4"></script>
+  <script src="js/DancingCats.js?version=4"></script>
+  <script src="js/Celebration.js?version=4"></script>
+  <script src="js/PointsMeter.js?version=4"></script>
+  <script src="js/SuggestionField.js?version=4"></script>
+  <script src="js/InterestingFactPicker.js?version=4"></script>
+  <script src="js/HintProvider.js?version=4"></script>
+  <script src="js/HintPanel.js?version=4"></script>
+  <script src="js/SceneCast.js?version=4"></script>
+  <script src="js/SceneActor.js?version=4"></script>
+  <script src="js/SceneActorPool.js?version=4"></script>
+  <script src="js/SceneParallax.js?version=4"></script>
+  <script src="js/HomeScreen.js?version=4"></script>
+  <script src="js/TempoPicker.js?version=4"></script>
+  <script src="js/KeyPicker.js?version=4"></script>
+  <script src="js/GameScreen.js?version=4"></script>
+  <script src="js/GenerationVerdict.js?version=4"></script>
+  <script src="js/FinalScreen.js?version=4"></script>
+  <script src="js/PlayerCounter.js?version=4"></script>
+  <script src="js/QuizApp.js?version=4"></script>
+  <script src="js/SoundtrackShuffler.js?version=4"></script>
+  <script src="js/main.js?version=4"></script>
 </body>
 </html>

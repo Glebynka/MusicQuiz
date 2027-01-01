@@ -38,4 +38,6 @@ const gameScreen = new GameScreen(songCatalog, quizGame, snippetPlayer, ambientT
 const generationVerdict = new GenerationVerdict();
 const finalScreen = new FinalScreen(quizGame, celebration, generationVerdict);
 const soundtrackShuffler = new SoundtrackShuffler(songCatalog, songUpdater);
-const quizApp = new QuizApp(quizGame, songCatalog, breakPanel, homeScreen, tempoPicker, keyPicker, gameScreen, finalScreen);
+const playerCounter = new PlayerCounter();
+const quizApp = new QuizApp(quizGame, songCatalog, breakPanel, homeScreen, tempoPicker, keyPicker, gameScreen, finalScreen, playerCounter);
+playerCounter.showCount();
